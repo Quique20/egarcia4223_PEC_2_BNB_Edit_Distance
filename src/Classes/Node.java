@@ -14,14 +14,22 @@ public class Node implements Comparable<Node>{
 
     // Historial para trazas
     private List<String> historialTransf;
+    // Historial de cadenas intermedias para la salida
+    private List<String> historialCadenas;
 
     // Constructor base con todo
-    public Node(int i, int j,  int costeT, int estOpt, List<String> historialTransf) {
+    public Node(int i, int j, int costeT, int estOpt, List<String> historialTransf) {
+        this(i, j, costeT, estOpt, historialTransf, new ArrayList<String>());
+    }
+
+    // Constructor completo con historial de cadenas intermedias
+    public Node(int i, int j, int costeT, int estOpt, List<String> historialTransf, List<String> historialCadenas) {
         this.i = i;
         this.j = j;
         this.costeT = costeT;
         this.estOpt = estOpt;
         this.historialTransf = new ArrayList<String>(historialTransf);
+        this.historialCadenas = new ArrayList<String>(historialCadenas);
     }
 
     @Override 
@@ -90,6 +98,14 @@ public class Node implements Comparable<Node>{
 
     public void addHistorialTransf(String operacion){
         this.historialTransf.add(operacion);
+    }
+
+    public List<String> getHistorialCadenas() {
+        return historialCadenas;
+    }
+
+    public void setHistorialCadenas(List<String> historialCadenas) {
+        this.historialCadenas = historialCadenas;
     }
 
 }
